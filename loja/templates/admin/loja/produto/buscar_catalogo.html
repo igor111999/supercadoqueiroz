@@ -1,0 +1,47 @@
+{% extends "admin/base_site.html" %}
+{% load static %}
+{% block content %}
+<h1>Buscar produtos no catálogo central</h1>
+
+<form method="get" style="margin:20px 0;">
+    <input type="text" name="q" value="{{ termo }}"
+           placeholder="Digite nome, marca ou código de barras"
+           style="width: min(500px, 75%); padding:10px;">
+    <button type="submit" class="button">Pesquisar</button>
+</form>
+
+{% if termo %}
+    <p>Até 50 resultados para: <strong>{{ termo }}</strong></p>
+    {% for item in resultados %}
+        <div style="display:flex;align-items:center;gap:18px;
+                    padding:12px;border-bottom:1px solid #ddd;">
+            {% if item.imagem_local %}
+                <img src="/catalogo-images/{{ item.imagem_local }}"
+                     alt="" style="width:75px;height:75px;object-fit:contain;">
+            {% endif %}
+            <div style="flex:1;">
+                <strong>{{ item.nome }}</strong><br>
+                Código: {{ item.ean }}<br>
+                Marca: {{ item.marca|default:"Não informada" }}
+            </div>
+            <form method="post">
+                {% csrf_token %}
+                <input type="hidden" name="produto_id" value="{{ item.pk }}">
+                <button type="submit" class="button">
+                    Selecionar produto
+                </button>
+            </form>
+        </div>
+    {% empty %}
+        <p>Nenhum produto encontrado.</p>
+    {% endfor %}
+{% else %}
+    <p>Pesquise pelo nome, marca ou código de barras do produto.</p>
+{% endif %}
+
+<p style="margin-top:25px;">
+    <a href="{% url 'admin:loja_produto_changelist' %}">
+        Voltar para produtos
+    </a>
+</p>
+{% endblock %}

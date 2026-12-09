@@ -1,0 +1,41 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#087b3d">
+    <meta name="description" content="Mercadinho Leal — qualidade, variedade e economia pertinho de você.">
+    <title>{% block title %}Mercadinho Leal | Mercado online{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'css/main.css' %}">
+    <link rel="manifest" href="{% static 'pwa/manifest.webmanifest' %}">
+    <link rel="stylesheet" href="{% static 'pwa/pwa.css' %}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+</head>
+<body>
+    {% include 'navbar.html' %}
+    <main class="page-content">
+        {% if messages %}
+        <div class="messages" aria-live="polite">
+            {% for message in messages %}<div class="message {{ message.tags }}">{{ message }}</div>{% endfor %}
+        </div>
+        {% endif %}
+        {% block body %}{% endblock %}
+    </main>
+    <footer class="footer">
+        <div class="footer-inner">
+            <a class="footer-brand" href="{% url 'homepage' %}"><span class="brand-cart">🛒</span> Mercadinho <strong>Leal</strong></a>
+            <p>Qualidade, variedade e economia pertinho de você.</p>
+            <div class="footer-links">
+                <a href="{% url 'loja' %}">Ver produtos</a>
+                <a href="{% url 'carrinho' %}">Meu carrinho</a>
+                <a href="https://www.instagram.com/mercadinholealcoluna/" target="_blank" rel="noopener">Instagram</a>
+            </div>
+            <small>© {% now "Y" %} Mercadinho Leal. Todos os direitos reservados.</small>
+        </div>
+    </footer>
+    <script src="{% static 'pwa/pwa.js' %}" defer></script>
+</body>
+</html>

@@ -1,0 +1,51 @@
+﻿# Segredos e variaveis de ambiente
+.env
+.env.*
+!.env.example
+
+# Bancos de dados locais
+*.sqlite3
+*.sqlite3-*
+*.db
+db_*.sqlite3
+*.backup
+*.backup*
+
+# Configuracoes locais do Django
+/settings.py
+/ecomerce/settings.py
+**/local_settings.py
+
+# Arquivos Python temporarios
+__pycache__/
+*.py[cod]
+
+# Arquivos gerados
+staticfiles/
+media/
+
+# Ambientes virtuais
+.venv/
+venv/
+env/
+
+# Backups e arquivos antigos
+*.bak
+*.bak*
+*_backup*.py
+*_antes_*.py
+
+# Logs e temporarios
+*.log
+*.tmp
+*.swp
+.DS_Store
+Thumbs.db
+
+# Arquivo vazio
+/PY
+**/settings.py
+*.bak*
+*_backup*
+*_antes_*
+loja/templates/base.htmly

@@ -1,0 +1,18 @@
+{% load static %}
+<header class="site-header">
+    <div class="header-inner">
+        <a class="brand" href="{% url 'homepage' %}" aria-label="Mercadinho Leal - início">
+            <span class="brand-cart">🛒</span><span class="brand-name"><small>MERCADINHO</small>Leal</span>
+        </a>
+        <nav class="main-nav" aria-label="Navegação principal">
+            <a href="{% url 'homepage' %}">Início</a>
+            <a href="{% url 'loja' %}">Produtos</a>
+            <a href="https://www.instagram.com/mercadinholealcoluna/" target="_blank" rel="noopener">Instagram ↗</a>
+            <a href="{% url 'minhaconta' %}">Minha conta</a>
+        </nav>
+        <a class="cart-link" href="{% url 'carrinho' %}" aria-label="Abrir carrinho">
+            <span aria-hidden="true">🛒</span> Carrinho
+            <span class="cart-count">{{ quantidade_carrinho|default:0 }}</span>
+        </a>
+    </div>
+</header>

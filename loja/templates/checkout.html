@@ -1,0 +1,245 @@
+{% extends 'base.html' %}
+{% block title %}Finalizar pedido | Mercadinho Leal{% endblock %}
+
+{% block body %}
+<section class="page-hero compact-hero">
+    <span class="eyebrow">FINALIZAÇÃO</span>
+    <h1>Finalizar <span>pedido</span></h1>
+    <p>Informe seus dados para registrar seu pedido.</p>
+</section>
+
+<section class="section checkout-section">
+
+{% if pedido_confirmacao %}
+
+    <div class="checkout-card checkout-success">
+        <h2>Pedido registrado!</h2>
+        <p>Seu pedido <strong>#{{ pedido_confirmacao.id }}</strong> foi salvo em nosso sistema.</p>
+
+        <h3>Resumo do pedido</h3>
+        {% for item in itens_pedido %}
+            <div class="checkout-order-line">
+                <span>
+                    {{ item.produto_nome }}
+                    {% if item.variacao %} — {{ item.variacao }}{% endif %}
+                    ({{ item.quantidade }}x)
+                </span>
+                <strong>R$ {{ item.subtotal|floatformat:2 }}</strong>
+            </div>
+        {% endfor %}
+
+        <div class="checkout-total">
+            Total: R$ {{ pedido_confirmacao.valor_total|floatformat:2 }}
+        </div>
+
+        <p>
+            Forma de pagamento:
+            <strong>{{ pedido_confirmacao.get_forma_pagamento_display }}</strong>
+        </p>
+
+        {% if dados_pix %}
+            <div class="checkout-payment-info">
+                <h3>Pagamento via PIX</h3>
+                <p><strong>Chave PIX:</strong> {{ dados_pix.chave_pix }}</p>
+                <p><strong>Titular:</strong> {{ dados_pix.titular_pix }}</p>
+                {% if dados_pix.cnpj %}
+                    <p><strong>CNPJ:</strong> {{ dados_pix.cnpj }}</p>
+                {% endif %}
+                <p>Entre em contato pelo WhatsApp para confirmar seu pedido e receber as orientações de pagamento.</p>
+            </div>
+        {% endif %}
+
+        {% if pedido_confirmacao.forma_pagamento == 'cartao' %}
+            <div class="checkout-payment-info">
+                <h3>Pagamento com cartão</h3>
+                {% if link_cartao %}
+                    <p>Você pode acessar o link de pagamento abaixo:</p>
+                    <a class="btn btn-primary" href="{{ link_cartao }}" target="_blank" rel="noopener">
+                        Acessar pagamento
+                    </a>
+                {% else %}
+                    <p>Entre em contato pelo WhatsApp para receber as instruções de pagamento.</p>
+                {% endif %}
+            </div>
+        {% endif %}
+
+        {% if pedido_confirmacao.forma_pagamento == 'crediario' %}
+            <div class="checkout-payment-info">
+                <h3>Crediário</h3>
+                <p>As condições serão combinadas diretamente com a loja pelo WhatsApp.</p>
+            </div>
+        {% endif %}
+
+        <p class="summary-note">
+            O registro do pedido não significa que o pagamento foi realizado ou confirmado.
+        </p>
+
+        {% if whatsapp_url %}
+            <a class="btn btn-whatsapp btn-wide" href="{{ whatsapp_url }}" target="_blank" rel="noopener">
+                Enviar pedido pelo WhatsApp ↗
+            </a>
+        {% else %}
+            <p>O WhatsApp da loja ainda não está configurado. Entre em contato com a loja para confirmar seu pedido.</p>
+        {% endif %}
+
+        <a class="continue-shopping" href="{% url 'loja' %}">Continuar comprando</a>
+    </div>
+
+{% else %}
+
+    {% if erro_checkout %}
+        <div class="checkout-error">{{ erro_checkout }}</div>
+    {% endif %}
+
+    {% if linhas_carrinho %}
+
+    <div class="checkout-layout">
+        <form class="checkout-card checkout-form" method="post">
+            {% csrf_token %}
+
+            <h2>Dados do cliente</h2>
+
+            <div class="checkout-fields">
+                <div class="checkout-field">
+                    <label for="nome">Nome completo *</label>
+                    <input id="nome" name="nome" type="text" required maxlength="200"
+                           value="{{ form_data.nome|default:'' }}">
+                </div>
+
+                <div class="checkout-field">
+                    <label for="telefone">Telefone com DDD *</label>
+                    <input id="telefone" name="telefone" type="tel" required
+                           value="{{ form_data.telefone|default:'' }}"
+                           placeholder="(33) 99999-9999">
+                </div>
+
+                <div class="checkout-field">
+                    <label for="cpf">CPF (opcional)</label>
+                    <input id="cpf" name="cpf" type="text" maxlength="14"
+                           value="{{ form_data.cpf|default:'' }}"
+                           placeholder="000.000.000-00">
+                </div>
+
+                <div class="checkout-field">
+                    <label for="email">E-mail</label>
+                    <input id="email" name="email" type="email" maxlength="200"
+                           value="{{ form_data.email|default:'' }}">
+                </div>
+            </div>
+
+            <h2>Endereço de entrega</h2>
+
+            <div class="checkout-fields">
+                <div class="checkout-field checkout-field-full">
+                    <label for="rua">Rua ou avenida *</label>
+                    <input id="rua" name="rua" type="text" required maxlength="400"
+                           value="{{ form_data.rua|default:'' }}">
+                </div>
+
+                <div class="checkout-field">
+                    <label for="numero">Número *</label>
+                    <input id="numero" name="numero" type="text" required maxlength="30"
+                           value="{{ form_data.numero|default:'' }}">
+                </div>
+
+                <div class="checkout-field">
+                    <label for="bairro">Bairro (opcional)</label>
+                    <input id="bairro" name="bairro" type="text" maxlength="200"
+                           value="{{ form_data.bairro|default:'' }}">
+                </div>
+
+                <div class="checkout-field">
+                    <label for="complemento">Complemento</label>
+                    <input id="complemento" name="complemento" type="text" maxlength="200"
+                           value="{{ form_data.complemento|default:'' }}">
+                </div>
+
+                <div class="checkout-field">
+                    <label for="cep">CEP (opcional)</label>
+                    <input id="cep" name="cep" type="text"
+                           value="{{ form_data.cep|default:'' }}">
+                </div>
+
+                <div class="checkout-field">
+                    <label for="cidade">Cidade (opcional)</label>
+                    <input id="cidade" name="cidade" type="text" maxlength="200"
+                           value="{{ form_data.cidade|default:'' }}">
+                </div>
+
+                <div class="checkout-field">
+                    <label for="estado">Estado (UF) (opcional)</label>
+                    <input id="estado" name="estado" type="text" maxlength="2"
+                           value="{{ form_data.estado|default:'' }}"
+                           placeholder="MG">
+                </div>
+            </div>
+
+            <h2>Forma de pagamento</h2>
+
+            <div class="checkout-payment-options">
+                <label class="checkout-payment-option">
+                    <input type="radio" name="forma_pagamento" value="pix"
+                           {% if form_data.forma_pagamento == 'pix' %}checked{% endif %} required>
+                    <span><strong>PIX</strong><small>Pagamento via chave PIX da loja.</small></span>
+                </label>
+
+                <label class="checkout-payment-option">
+                    <input type="radio" name="forma_pagamento" value="cartao"
+                           {% if form_data.forma_pagamento == 'cartao' %}checked{% endif %}>
+                    <span><strong>Cartão</strong><small>Pagamento por link fornecido pela loja.</small></span>
+                </label>
+
+                <label class="checkout-payment-option">
+                    <input type="radio" name="forma_pagamento" value="crediario"
+                           {% if form_data.forma_pagamento == 'crediario' %}checked{% endif %}>
+                    <span><strong>Crediário</strong><small>Condições combinadas pelo WhatsApp.</small></span>
+                </label>
+            </div>
+
+            <div class="checkout-field checkout-field-full">
+                <label for="observacoes">Observações do pedido</label>
+                <textarea id="observacoes" name="observacoes" rows="3">{{ form_data.observacoes|default:'' }}</textarea>
+            </div>
+
+            <p class="summary-note">
+                Seus dados serão utilizados para registrar e atender este pedido.
+                O envio pelo WhatsApp não realiza pagamento automático.
+            </p>
+
+            <button class="btn btn-primary btn-wide" type="submit">
+                Registrar pedido e continuar →
+            </button>
+
+            <a class="continue-shopping" href="{% url 'carrinho' %}">Voltar ao carrinho</a>
+        </form>
+
+        <aside class="order-summary">
+            <span class="eyebrow">RESUMO</span>
+            <h2>Seu pedido</h2>
+
+            {% for linha in linhas_carrinho %}
+                <div class="summary-line">
+                    <span>{{ linha.produto.nome }} ({{ linha.quantidade }}x)</span>
+                    <strong>R$ {{ linha.subtotal|floatformat:2 }}</strong>
+                </div>
+            {% endfor %}
+
+            <div class="summary-line total-line">
+                <span>Total</span>
+                <strong>R$ {{ total_carrinho|floatformat:2 }}</strong>
+            </div>
+        </aside>
+    </div>
+
+    {% else %}
+        <div class="empty-state cart-empty">
+            <div class="empty-icon">🛒</div>
+            <h2>Seu carrinho está vazio</h2>
+            <p>Adicione produtos antes de finalizar seu pedido.</p>
+            <a class="btn btn-primary" href="{% url 'loja' %}">Explorar produtos →</a>
+        </div>
+    {% endif %}
+
+{% endif %}
+</section>
+{% endblock %}

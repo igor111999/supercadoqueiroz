@@ -1,0 +1,15 @@
+{% extends "admin/change_list.html" %}
+{% block object-tools-items %}
+<li>
+    <a href="{% url 'admin:loja_produto_buscar_catalogo' %}">
+        Buscar produto no catálogo central
+    </a>
+</li>
+<li>
+    <a href="{% url 'admin:loja_produto_importar_todos_catalogo' %}"
+       onclick="return confirm('Importar todos os produtos que ainda não existem na loja? Eles ficarão inativos e com estoque 10.');">
+        Importar todos os produtos
+    </a>
+</li>
+{{ block.super }}
+{% endblock %}

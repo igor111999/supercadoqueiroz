@@ -1,0 +1,11 @@
+
+#leal-pwa-overlay{position:fixed;inset:0;z-index:99999;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(5,20,15,.78)}
+#leal-pwa-overlay.visible{display:flex}
+.leal-pwa-card{width:100%;max-width:380px;padding:30px 24px;text-align:center;color:#fff;background:#087b3d;border:1px solid #fff;border-radius:16px;box-shadow:0 12px 45px #0006;font-family:Arial,sans-serif}
+.leal-pwa-logo{display:flex;width:76px;height:76px;align-items:center;justify-content:center;margin:0 auto 18px;background:#fff;border-radius:14px;font-size:38px}
+.leal-pwa-card h2{margin:0 0 12px;color:#fff;font-size:23px}
+.leal-pwa-card p{margin:0 0 20px;color:#fff;font-size:15px;line-height:1.5}
+#leal-pwa-install{display:block;width:100%;padding:14px;color:#087b3d;background:#fff;border:0;border-radius:8px;font-size:16px;font-weight:bold;cursor:pointer}
+#leal-pwa-later{margin-top:16px;padding:8px 12px;color:#fff;background:transparent;border:0;font-size:14px;cursor:pointer}
+#leal-pwa-help{display:none;margin-top:16px;padding:12px;color:#174b2c;background:#fff;border-radius:8px;font-size:14px;line-height:1.5;text-align:left}
+#leal-pwa-help.visible{display:block}

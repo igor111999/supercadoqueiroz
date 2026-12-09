@@ -1,0 +1,19 @@
+{
+  "id": "/",
+  "name": "Mercadinho Leal",
+  "short_name": "Mercadinho Leal",
+  "description": "Qualidade, variedade e economia pertinho de você.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#087b3d",
+  "theme_color": "#087b3d",
+  "icons": [
+    {
+      "src": "/static/pwa/icons/leal.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
